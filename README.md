@@ -7,6 +7,9 @@ Folder ini berisi dua hal terpisah:
 2. **Deck Global Energy Transition** — `slides.tex` (hasil build: `slides.pdf`),
    yaitu presentasi 10 slide yang memakai templat yang sama.
 
+Lembar antisipasi pertanyaan dosen (LaTeX/Beamer dan konten) ada di
+[`TANYA-JAWAB-DOSEN.md`](TANYA-JAWAB-DOSEN.md).
+
 Tema `ugm1`, font Gama Sans, dan gambar UGM disimpan lokal di folder ini,
 sehingga tidak bergantung pada repo luar. Tema `ugm1` dan font Gama Sans berasal
 dari [canggihpw/ugm-beamer-template](https://github.com/canggihpw/ugm-beamer-template)
