@@ -1,0 +1,95 @@
+% ---------------------------------------------------------------------------
+% ugm-template.sty -- paket templat presentasi Beamer bertema UGM (ugm1)
+%
+% Berkas ini berisi tema, pengaturan, helper, dan lingkungan `contentframe`.
+% Deck presentasi cukup memuat:
+%
+%   \documentclass[11pt,aspectratio=169]{beamer}
+%   \usepackage{ugm-template}
+%
+% lalu mengisi metadata dan frame. Contoh pemakaian: template.tex dan slides.tex.
+% ---------------------------------------------------------------------------
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ugm-template}[2026/12/15 v1.0 Templat presentasi Beamer UGM]
+
+% ----------------------------- Tema UGM ------------------------------------
+\usetheme{ugm1}
+
+% ----------------------- Paket pendukung -----------------------------------
+\RequirePackage{fix-cm}
+\RequirePackage{array}
+\RequirePackage{booktabs}
+\RequirePackage{colortbl}
+\RequirePackage{tabularx}
+\RequirePackage{ragged2e}
+\RequirePackage{tikz}
+\usetikzlibrary{positioning,fit,calc,arrows.meta,backgrounds}
+
+% -------------------- Judul frame yang lebih ringkas ------------------------
+% Bawaan tema memakai jarak atas yang cukup besar. Versi ini membuat judul
+% lebih dekat ke atas dan membatasi lebarnya agar tidak menabrak logo UGM.
+\setbeamertemplate{frametitle}{%
+    \vspace*{0.52cm}\hspace*{-0.25cm}%
+    \begin{beamercolorbox}[wd=0.82\textwidth, dp=0.12cm]{frametitle}
+        \usebeamerfont{frametitle}\insertframetitle\strut
+    \end{beamercolorbox}%
+    \vspace*{0.10cm}%
+}
+
+% --------------------------- Helper presentasi ------------------------------
+% Tema mengunci ukuran list ke 11pt. \bodysize menyamakan ukuran teks dan
+% list dalam satu frame: \bodysize{ukuran}{jarak baris}.
+\newcommand{\bodysize}[2]{%
+    \fontsize{#1}{#2}\selectfont
+    \setbeamerfont{itemize/enumerate body}{size=\fontsize{#1}{#2}\selectfont}%
+}
+
+% Subjudul kolom berwarna biru UGM.
+\newcommand{\colhead}[1]{{\color{ugmblue}\bfseries #1}\par\vspace{2pt}}
+
+% Catatan sumber / keterangan kecil.
+\newcommand{\src}[1]{{\color{ugmblue!75!black}#1}}
+
+% Kotak sorotan kuning untuk pesan kunci.
+\newcommand{\keybox}[1]{%
+    \begin{tikzpicture}
+        \node[fill=ugmyellow!35, draw=ugmyellow, rounded corners=2pt,
+              text width=0.95\linewidth, inner sep=4pt, align=left] {#1};
+    \end{tikzpicture}%
+}
+
+% Tautan berwarna biru UGM (untuk daftar pustaka).
+\newcommand{\reflink}[2]{\href{#1}{\textcolor{ugmblue}{#2}}}
+
+\setbeamertemplate{itemize item}{%
+    \color{ugmblue}\raisebox{0.15em}{\scalebox{0.7}{$\bullet$}}}
+\setbeamertemplate{enumerate item}{%
+    \color{ugmblue}\bfseries\insertenumlabel.}
+\setbeamertemplate{frametitle continuation}{(\insertcontinuationcount)}
+
+% Pemenggalan kata bawaan berbahasa Inggris; matikan agar kata Indonesia
+% tidak dipenggal di tempat yang janggal.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+% Sel-sel tabel sempit sering memicu peringatan "underfull hbox" yang tidak
+% memengaruhi tampilan; jangan tampilkan peringatan tersebut di log.
+\hbadness=10000
+
+% ---------------------- Lingkungan slide isi --------------------------------
+% Membungkus frame dengan latar `backgroundcontent` (logo, garis kuning-biru,
+% dan footer UGM) lalu menutup grupnya secara otomatis.
+%
+%   \begin{contentframe}{Judul Slide}
+%       Isi slide...
+%   \end{contentframe}
+\newenvironment{contentframe}[1]{%
+    \begingroup
+    \usebackgroundtemplate{\backgroundcontent}%
+    \begin{frame}[t,environment=contentframe]{#1}%
+}{%
+    \end{frame}%
+    \endgroup
+}
+
+\endinput

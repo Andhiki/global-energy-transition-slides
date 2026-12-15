@@ -1,0 +1,581 @@
+% ---------------------------------------------------------------------------
+% slides.tex -- Global Energy Transition
+%
+% Deck 10 slide:
+%   SLIDE 1  Cover
+%   SLIDE 2  Latar Belakang
+%   SLIDE 3  Energi Hidrogen
+%   SLIDE 4  Produksi Hidrogen
+%   SLIDE 5  Penyimpanan dan Distribusi Hidrogen
+%   SLIDE 6  Hazard di Industri Hidrogen
+%   SLIDE 7  Analisis HAZOP pada Fasilitas Produksi Hidrogen
+%   SLIDE 8  Process Safety
+%   SLIDE 9  Kesimpulan
+%   + 1 slide penutup "Terima Kasih" (slide penutup dari templat)
+%
+% Pembagian SLIDE 1--9 mengikuti penanda di dokumen sumber "Global Energy
+% Transition"; slide terakhir memakai \quoteslide dari templat.
+%
+% Tema, helper, dan lingkungan `contentframe` berasal dari ugm-template.sty.
+% Build:   make          (atau: latexmk)
+% Output:  slides.pdf
+% ---------------------------------------------------------------------------
+\documentclass[11pt,aspectratio=169]{beamer}
+
+\usepackage{ugm-template}
+\graphicspath{{assets/energy/}}
+
+% ----------------------- Metadata presentasi -------------------------------
+\title[Analisis Keselamatan dan Risiko Pengembangan Hidrogen]{Analisis
+Keselamatan dan Risiko Pengembangan Hidrogen sebagai Energi Alternatif dalam
+Mendukung Transisi Energi Berkelanjutan}
+\subtitle{Kapita Selekta Energi}
+\author{Desinta Maharani}
+\institute{NIM 23/513532/TK/56426\\[1pt] Program Studi Teknik Kimia}
+\date{2026}
+
+\hypersetup{
+    pdftitle={Analisis Keselamatan dan Risiko Pengembangan Hidrogen sebagai Energi Alternatif dalam Mendukung Transisi Energi Berkelanjutan},
+    pdfauthor={Desinta Maharani},
+    pdfsubject={Kapita Selekta Energi -- Program Studi Teknik Kimia UGM},
+}
+
+% Judul sampul panjang: perkecil ukuran font judul.
+\setbeamerfont{title}{size=\fontsize{12.5pt}{15pt}\selectfont,
+    family=\gamasans, series=\bfseries}
+
+% Judul slide panjang (mis. "Tantangan Keselamatan di Industri Hidrogen")
+% tetap muat dalam satu baris.
+\setbeamerfont{frametitle}{size=\fontsize{14.5pt}{17.5pt}\selectfont,
+    family=\gamasans, series=\bfseries}
+
+% ------------------------------ Helper -------------------------------------
+% Singkatan rumus kimia (huruf tegak).
+\newcommand{\chem}[1]{\ensuremath{\mathrm{#1}}}
+
+% Subjudul kolom ringkas untuk slide padat.
+\newcommand{\compacthead}[1]{%
+    {\color{ugmblue}\bfseries\fontsize{8.2pt}{9.4pt}\selectfont #1}\par
+    \vspace{0.5pt}}
+
+% Kartu bahaya: gambar di kiri, judul + uraian + dampak di kanan.
+\newcommand{\hazardcard}[4]{%
+    \begin{minipage}[c]{1.98cm}
+        \centering
+        \includegraphics[width=\linewidth,height=1.32cm,keepaspectratio]{#1}%
+    \end{minipage}\hfill
+    \begin{minipage}[c]{4.5cm}
+        {\color{ugmblue}\bfseries\fontsize{7.9pt}{9.2pt}\selectfont #2}\par
+        \vspace{0.5pt}
+        {\fontsize{6.5pt}{7.9pt}\selectfont #3 \textbf{Dampak:} #4\par}
+    \end{minipage}\par
+}
+
+\begin{document}
+
+% ================================ SLIDE 1 ==================================
+% COVER
+\maketitle
+
+% ================================ SLIDE 2 ==================================
+% LATAR BELAKANG
+\begin{contentframe}{Latar Belakang}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{0.43\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{green_h2_facility.jpg}\par
+            \vspace{6pt}
+            \justifying
+            \bodysize{9.2pt}{12.6pt}
+            Hidrogen berpotensi menjadi \emph{energy carrier} alternatif untuk
+            mendukung dekarbonisasi sektor industri, transportasi, dan
+            energi.\par
+        \end{column}
+        \begin{column}{0.53\textwidth}
+            \centering
+            {\color{ugmblue}\bfseries\fontsize{9pt}{10.8pt}\selectfont
+            Real Case: Hydrogen Refuelling Station Incident,\\
+            Kjørbo, Norway (2019)}\par
+            \vspace{1pt}
+            \includegraphics[width=0.68\linewidth]{kjorbo.jpg}\par
+            \vspace{2pt}
+            {\fontsize{8pt}{9.6pt}\selectfont
+            Pada 10 Juni 2019, terjadi kebakaran di stasiun pengisian hidrogen
+            Kjørbo, Norwegia.\par}
+            \vspace{1pt}
+            \justifying
+            \bodysize{8.2pt}{10.3pt}
+            \begin{itemize}
+                \setlength{\itemsep}{0.5pt}
+                \item Kebocoran berasal dari kesalahan perakitan komponen
+                      \emph{plug} pada tangki penyimpanan hidrogen bertekanan
+                      tinggi.
+                \item Hidrogen yang terlepas membentuk campuran dengan udara
+                      dan kemudian tersulut.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{contentframe}
+
+% ================================ SLIDE 3 ==================================
+% ENERGI HIDROGEN
+\begin{contentframe}{Energi Hidrogen}
+    \vspace{0pt}
+    \begin{columns}[T,onlytextwidth]
+        % ---- Kiri: tiga jenis energi hidrogen dengan gambar --------------
+        \begin{column}{0.445\textwidth}
+            \bodysize{7pt}{9pt}
+
+            \begin{minipage}[c]{2.35cm}
+                \centering
+                \includegraphics[width=\linewidth,height=1.8cm,keepaspectratio]{grey_h2.jpg}
+            \end{minipage}\hfill
+            \begin{minipage}[c]{3.72cm}
+                \raggedright
+                {\color{ugmblue}\bfseries\fontsize{9pt}{10.6pt}\selectfont
+                Grey Hydrogen}\par\vspace{0.5pt}
+                Diproduksi dari bahan bakar fosil tanpa penangkapan karbon
+                (CCS). Emisi \chem{CO_2} tinggi.
+            \end{minipage}\par
+            \vspace{3pt}
+
+            \begin{minipage}[c]{2.35cm}
+                \centering
+                \includegraphics[width=\linewidth,height=1.8cm,keepaspectratio]{blue_h2.png}
+            \end{minipage}\hfill
+            \begin{minipage}[c]{3.72cm}
+                \raggedright
+                {\color{ugmblue}\bfseries\fontsize{9pt}{10.6pt}\selectfont
+                Blue Hydrogen}\par\vspace{0.5pt}
+                Diproduksi dari bahan bakar fosil dengan teknologi penangkapan
+                dan penyimpanan karbon (CCS). Emisi berkurang, tetapi tidak
+                nol.
+            \end{minipage}\par
+            \vspace{3pt}
+
+            \begin{minipage}[c]{2.35cm}
+                \centering
+                \includegraphics[width=\linewidth,height=1.8cm,keepaspectratio]{green_h2.jpg}
+            \end{minipage}\hfill
+            \begin{minipage}[c]{3.72cm}
+                \raggedright
+                {\color{ugmblue}\bfseries\fontsize{9pt}{10.6pt}\selectfont
+                Green Hydrogen}\par\vspace{0.5pt}
+                Diproduksi melalui elektrolisis air menggunakan listrik dari
+                energi terbarukan. Emisi operasional produksi rendah.
+            \end{minipage}\par
+        \end{column}
+
+        % ---- Kanan atas: pemanfaatan hidrogen ----------------------------
+        % ---- Kanan bawah: karakteristik fisik ----------------------------
+        \begin{column}{0.53\textwidth}
+            \compacthead{Pemanfaatan Hidrogen}
+            \bodysize{7.2pt}{8.9pt}
+            \begin{enumerate}
+                \setlength{\itemsep}{0.5pt}
+                \item \textbf{Transportasi:} sebagai bahan bakar kendaraan
+                      \emph{fuel cell}, bus, truk, dan aplikasi transportasi
+                      berat.
+                \item \textbf{Industri Besi dan Baja:} agen pereduksi proses
+                      \emph{Direct Reduced Iron} (DRI) untuk mengurangi
+                      ketergantungan pada batu bara.
+                \item \textbf{Industri kimia:} sebagai bahan baku produksi
+                      amonia, metanol, dan berbagai bahan kimia.
+                \item \textbf{Pembangkit listrik:} dalam \emph{fuel cell} atau
+                      pembakaran hidrogen untuk menghasilkan energi listrik.
+            \end{enumerate}
+            \vspace{2pt}
+
+            \compacthead{Karakteristik Fisik dan Keselamatan Hidrogen}
+            {\fontsize{6.5pt}{7.6pt}\selectfont
+            \renewcommand{\arraystretch}{1.04}
+            \setlength{\tabcolsep}{3pt}
+            \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.5cm}X@{}}
+                \toprule
+                \textbf{Parameter} & \textbf{Karakteristik} \\
+                \midrule
+                Rumus kimia & \chem{H_2} \\
+                Massa molekul & 2,016 g/mol \\
+                Densitas relatif terhadap udara & $\pm$0,07 \\
+                \emph{Lower Heating Value} & $\pm$120 MJ/kg \\
+                Rentang mudah terbakar di udara & 4--75\% volume \\
+                Energi penyalaan minimum & $\pm$0,02 mJ \\
+                Temperatur nyala api & Sekitar 2.000~°C di udara, bergantung
+                    kondisi \\
+                \bottomrule
+            \end{tabularx}\par}
+        \end{column}
+    \end{columns}
+\end{contentframe}
+
+% ================================ SLIDE 4 ==================================
+% PRODUKSI HIDROGEN
+\begin{contentframe}{Produksi Hidrogen}
+    \bodysize{9.2pt}{12.6pt}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.485\textwidth}
+            \colhead{1. Steam Methane Reforming (SMR)}
+            Teknologi produksi hidrogen dengan gas alam, terutama metana,
+            sebagai bahan baku.\par
+            \vspace{8pt}
+            {\centering
+            \chem{CH_4} + \chem{H_2O} $\rightleftharpoons$ \chem{CO} +
+            3\,\chem{H_2}\par}
+            \vspace{4pt}
+            {\fontsize{8.2pt}{10.2pt}\selectfont\itshape
+            Dilanjutkan dengan \emph{water-gas shift reaction}:\par}
+            \vspace{3pt}
+            {\centering
+            \chem{CO} + \chem{H_2O} $\rightleftharpoons$ \chem{CO_2} +
+            \chem{H_2}\par}
+            \vspace{8pt}
+            \begin{itemize}
+                \setlength{\itemsep}{4pt}
+                \item Membutuhkan temperatur tinggi dan katalis.
+                \item Menghasilkan hidrogen dan \chem{CO_2}.
+                \item Tanpa penangkapan karbon, produknya tergolong
+                      \textbf{grey hydrogen}.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \colhead{2. Water Electrolysis}
+            Proses pemecahan air menjadi hidrogen dan oksigen menggunakan
+            energi listrik.\par
+            \vspace{10pt}
+            {\centering
+            2\,\chem{H_2O}(l) $\rightarrow$ 2\,\chem{H_2}(g) +
+            \chem{O_2}(g)\par}
+            \vspace{10pt}
+            {\fontsize{8.6pt}{11.4pt}\selectfont
+            \textbf{Teknologi elektrolisis:}
+            Alkaline Electrolysis (AEL), Proton Exchange Membrane (PEM), dan
+            Solid Oxide Electrolysis Cell (SOEC).\par}
+            \vspace{10pt}
+            {\fontsize{8.6pt}{11.4pt}\selectfont
+            Dengan listrik dari energi terbarukan, proses ini menghasilkan
+            \textbf{green hydrogen}.\par}
+        \end{column}
+    \end{columns}
+\end{contentframe}
+
+% ================================ SLIDE 5 ==================================
+% PENYIMPANAN DAN DISTRIBUSI HIDROGEN
+\begin{contentframe}{Penyimpanan dan Distribusi Hidrogen}
+    \vspace{0pt}
+    % ---- Tiga metode penyimpanan (gambar + penjelasan) -------------------
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.315\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,height=1.45cm,keepaspectratio]{tank_cutaway.png}\par
+            \vspace{1.5pt}
+            \raggedright
+            \bodysize{6.8pt}{8.2pt}
+            {\color{ugmblue}\bfseries Compressed Gaseous Hydrogen
+            (CGH\texorpdfstring{$_2$}{2}):} Hidrogen disimpan sebagai gas
+            bertekanan 350--700 bar.\strut
+        \end{column}
+        \begin{column}{0.315\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,height=1.45cm,keepaspectratio]{lh2_tank.jpg}\par
+            \vspace{1.5pt}
+            \raggedright
+            \bodysize{6.8pt}{8.2pt}
+            {\color{ugmblue}\bfseries Liquid Hydrogen
+            (LH\texorpdfstring{$_2$}{2}):} Hidrogen didinginkan hingga sekitar
+            $-253$~°C agar berubah menjadi cair.\strut
+        \end{column}
+        \begin{column}{0.315\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,height=1.45cm,keepaspectratio]{salt_cavern.jpg}\par
+            \vspace{1.5pt}
+            \raggedright
+            \bodysize{6.8pt}{8.2pt}
+            {\color{ugmblue}\bfseries Underground Hydrogen Storage:}
+            Hidrogen disimpan dalam formasi geologi bawah tanah, misalnya
+            \emph{salt caverns}.\strut
+        \end{column}
+    \end{columns}
+    \vspace{10pt}
+
+    % ---- Distribusi dan analisis risiko -----------------------------------
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.49\textwidth}
+            \compacthead{B. Distribusi Hidrogen}
+            {\fontsize{6.1pt}{7.1pt}\selectfont
+            \renewcommand{\arraystretch}{1.0}
+            \setlength{\tabcolsep}{2pt}
+            \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.9cm}
+                >{\raggedright\arraybackslash}X@{}}
+                \toprule
+                \textbf{Metode dan penjelasan} & \textbf{Tantangan} \\
+                \midrule
+                \textbf{\color{ugmblue}Pipeline:} hidrogen dialirkan melalui
+                    jaringan perpipaan.
+                    & \emph{Embrittlement}; kebocoran; kompatibilitas material. \\
+                \textbf{\color{ugmblue}Tube Trailer:} gas hidrogen bertekanan
+                    dalam tabung khusus.
+                    & Tekanan tinggi; kapasitas angkut terbatas. \\
+                \textbf{\color{ugmblue}LH\texorpdfstring{$_2$}{2} Tanker:}
+                    hidrogen cair dalam tangki kriogenik.
+                    & \emph{Boil-off gas} dan kehilangan energi. \\
+                \textbf{\color{ugmblue}Ammonia Carrier:} hidrogen dikonversi
+                    menjadi \chem{NH_3} untuk penyimpanan dan pengiriman.
+                    & Toksisitas amonia; \emph{cracking} untuk memperoleh
+                      \chem{H_2} kembali. \\
+                \bottomrule
+            \end{tabularx}\par}
+        \end{column}
+
+        \begin{column}{0.49\textwidth}
+            \compacthead{C. Analisis Risiko Penyimpanan dan Distribusi}
+            {\fontsize{6.1pt}{7.1pt}\selectfont
+            \renewcommand{\arraystretch}{1.0}
+            \setlength{\tabcolsep}{2pt}
+            \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.9cm}
+                >{\raggedright\arraybackslash}X@{}}
+                \toprule
+                \textbf{Risiko dan penjelasan} & \textbf{Safety consideration} \\
+                \midrule
+                \textbf{\color{ugmblue}Hydrogen Leakage:} kebocoran dari pipa,
+                    \emph{valve}, \emph{flange}, dan sambungan.
+                    & \emph{Hydrogen gas detector}. \\
+                \textbf{\color{ugmblue}Overpressure:} tekanan melebihi batas
+                    desain.
+                    & \emph{Pressure relief valve} (PRV). \\
+                \textbf{\color{ugmblue}Hydrogen Embrittlement:} penurunan
+                    sifat mekanis material akibat hidrogen.
+                    & \emph{Material compatibility assessment}. \\
+                \textbf{\color{ugmblue}Boil-off Gas:} penguapan hidrogen cair
+                    akibat masuknya panas.
+                    & \emph{Insulation} dan \emph{boil-off management}. \\
+                \textbf{\color{ugmblue}Fire and Explosion:} penyalaan hidrogen
+                    yang terlepas ke atmosfer.
+                    & \emph{Gas detection}, \emph{ventilation}, ESD. \\
+                \bottomrule
+            \end{tabularx}\par}
+        \end{column}
+    \end{columns}
+\end{contentframe}
+
+% ================================ SLIDE 6 ==================================
+% TANTANGAN KESELAMATAN DI INDUSTRI HIDROGEN
+\begin{contentframe}{Hazard di Industri Hidrogen}
+    {\color{ugmblue}\bfseries\fontsize{8pt}{9.6pt}\selectfont
+    Major Hazards in Hydrogen Industry}\par
+    \vspace{1pt}
+
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.49\textwidth}
+            \hazardcard{leak_detection.jpg}{1. Gas Leakage}
+                {Pelepasan hidrogen dari sistem perpipaan, \emph{valve},
+                 \emph{flange}, \emph{compressor}, atau tangki akibat
+                 kegagalan \emph{seal}, sambungan, maupun material.}
+                {Terbentuknya campuran hidrogen dan udara yang mudah
+                 terbakar.}
+            \vspace{4pt}
+
+            \hazardcard{gas_dispersion.png}{2. Gas Dispersion}
+                {Penyebaran hidrogen ke lingkungan setelah terjadi kebocoran.
+                 Gas dapat naik dan terakumulasi pada bagian atas ruangan
+                 tertutup apabila ventilasi tidak memadai.}
+                {Terbentuknya \emph{flammable gas cloud}.}
+            \vspace{4pt}
+
+            \hazardcard{jet_fire.jpg}{3. Jet Fire}
+                {Kebakaran berbentuk semburan ketika hidrogen bertekanan
+                 tinggi mengalami kebocoran dan langsung tersulut.}
+                {Radiasi panas, kerusakan peralatan, dan potensi eskalasi
+                 kecelakaan.}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \hazardcard{flash_fire.jpg}{4. Flash Fire}
+                {Terjadi ketika awan gas mudah terbakar mengalami penyalaan
+                 dan api merambat melalui awan tersebut.}
+                {Paparan panas terhadap pekerja dan fasilitas.}
+            \vspace{4pt}
+
+            \hazardcard{explosion.png}{5. Explosion}
+                {Campuran hidrogen dan udara yang mudah terbakar mengalami
+                 pembakaran cepat, terutama di area dengan hambatan atau ruang
+                 tertutup.}
+                {\emph{Overpressure}, kerusakan struktur, dan cedera.}
+            \vspace{4pt}
+
+            \hazardcard{embrittlement.jpg}{6. Hydrogen Embrittlement}
+                {Penurunan ketangguhan atau ketahanan material logam akibat
+                 interaksi dengan hidrogen.}
+                {Retakan, kegagalan komponen, dan kebocoran.}
+        \end{column}
+    \end{columns}
+\end{contentframe}
+
+% ================================ SLIDE 7 ==================================
+% ANALISIS HAZOP PADA FASILITAS PRODUKSI HIDROGEN
+\begin{contentframe}{Analisis HAZOP pada Fasilitas Produksi Hidrogen}
+    \vspace{0pt}
+    \begin{columns}[T,onlytextwidth]
+        % ---- Diagram alir proses ----------------------------------------
+        \begin{column}{0.31\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{electrolysis_pfd.png}\par
+            \vspace{2pt}
+            {\fontsize{5.9pt}{7pt}\selectfont\itshape
+            Diagram alir proses elektrolisis air.\par}
+        \end{column}
+
+        % ---- Definisi dan ruang lingkup HAZOP ----------------------------
+        \begin{column}{0.305\textwidth}
+            {\fontsize{7.2pt}{8.9pt}\selectfont
+            \textbf{\color{ugmblue}Hazard and Operability Study (HAZOP)}
+            merupakan metode sistematis untuk mengidentifikasi potensi bahaya
+            dan permasalahan operasional dalam suatu sistem proses.\par}
+            \vspace{3pt}
+            {\fontsize{7.2pt}{8.9pt}\selectfont
+            \textbf{\color{ugmblue}Analisis HAZOP dengan sistem produksi
+            \emph{green hydrogen} melalui elektrolisis air.}\par}
+        \end{column}
+
+        % ---- Urutan proses ------------------------------------------------
+        \begin{column}{0.34\textwidth}
+            \compacthead{Urutan Proses}
+            \bodysize{6.4pt}{7.6pt}
+            \begin{enumerate}
+                \setlength{\itemsep}{0.3pt}
+                \item \textbf{Water Treatment:} pemurnian air baku
+                      elektroliser.
+                \item \textbf{Electrolyzer:} pemisahan air menjadi \chem{H_2}
+                      dan \chem{O_2}.
+                \item \textbf{Gas Separator:} pemisahan produk \chem{H_2}
+                      dan \chem{O_2}.
+                \item \textbf{Compressor:} meningkatkan tekanan hidrogen.
+                \item \textbf{Storage Tank:} penyimpanan hidrogen sebelum
+                      distribusi.
+            \end{enumerate}
+        \end{column}
+    \end{columns}
+    \vspace{2pt}
+
+    % ---- Tabel HAZOP ------------------------------------------------------
+    {\fontsize{6.4pt}{7.4pt}\selectfont
+    \renewcommand{\arraystretch}{1.0}
+    \setlength{\tabcolsep}{2pt}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.85cm}
+        >{\raggedright\arraybackslash}p{2.15cm}
+        >{\raggedright\arraybackslash}p{3.2cm}
+        >{\raggedright\arraybackslash}p{3.35cm}
+        >{\raggedright\arraybackslash}X@{}}
+        \toprule
+        \textbf{Node} & \textbf{Deviation} & \textbf{Possible Cause}
+            & \textbf{Consequence} & \textbf{Safeguard} \\
+        \midrule
+        Electrolyzer & \emph{More pressure}
+            & Outlet tersumbat atau \emph{pressure control failure}
+            & Overpressure dan kerusakan peralatan
+            & \emph{Pressure alarm}, PSV, ESD \\
+        Gas separator & \emph{Other than composition}
+            & Kegagalan pemisahan \chem{H_2}/\chem{O_2}
+            & Kontaminasi silang dan potensi campuran tidak aman
+            & \emph{Gas purity monitoring}, \emph{interlock} \\
+        Compressor & \emph{More temperature}
+            & Pendinginan tidak memadai
+            & Kerusakan \emph{seal} dan potensi kebocoran
+            & \emph{Temperature alarm} dan \emph{trip} \\
+        Pipeline & \emph{No flow}
+            & \emph{Valve} tertutup atau \emph{blockage}
+            & Gangguan operasi dan perubahan tekanan
+            & \emph{Flow monitoring} \\
+        Storage tank & \emph{More pressure}
+            & Pengisian berlebih atau \emph{control failure}
+            & Overpressure dan potensi kegagalan tangki
+            & \emph{Pressure transmitter}, PRV, ESD \\
+        \bottomrule
+    \end{tabularx}\par}
+\end{contentframe}
+
+% ================================ SLIDE 8 ==================================
+% PROCESS SAFETY
+\begin{contentframe}{Process Safety}
+    \bodysize{7.9pt}{10pt}
+    Keselamatan industri hidrogen membutuhkan pendekatan sistematis untuk
+    mengidentifikasi bahaya, mengevaluasi konsekuensi kecelakaan, dan
+    menentukan langkah pengendalian risiko.\par
+    \vspace{4pt}
+
+    \begin{columns}[T,onlytextwidth]
+        % ---- Metode ------------------------------------------------------
+        \begin{column}{0.435\textwidth}
+            {\fontsize{7.6pt}{9.2pt}\selectfont
+            \renewcommand{\arraystretch}{1.1}
+            \setlength{\tabcolsep}{3pt}
+            \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.35cm}
+                >{\raggedright\arraybackslash}X@{}}
+                \toprule
+                \textbf{Metode} & \textbf{Fungsi} \\
+                \midrule
+                HAZID & Mengidentifikasi potensi bahaya pada fasilitas. \\
+                HAZOP & Menganalisis penyimpangan proses dan konsekuensinya. \\
+                QRA & Mengkuantifikasi risiko berdasarkan frekuensi dan
+                      konsekuensi. \\
+                \emph{CFD Modelling} & Mensimulasikan penyebaran gas,
+                      kebakaran, dan ledakan. \\
+                \emph{Incident Investigation} & Mengidentifikasi akar penyebab
+                      kecelakaan. \\
+                \bottomrule
+            \end{tabularx}\par}
+        \end{column}
+
+        % ---- Fokus analisis ---------------------------------------------
+        \begin{column}{0.52\textwidth}
+            \colhead{Fokus Analisis Keselamatan Proses}
+            \bodysize{7.6pt}{9.4pt}
+            \begin{itemize}
+                \setlength{\itemsep}{1.5pt}
+                \item \textbf{Identify Hazard Scenarios:} kebocoran hidrogen
+                      pada electrolyzer, compressor, pipa, valve, dan storage
+                      tank; skenario pelepasan gas akibat kegagalan peralatan
+                      atau sambungan.
+                \item \textbf{Consequence Modeling -- FLACS:} \emph{gas
+                      dispersion} (pola penyebaran dan konsentrasi hidrogen),
+                      \emph{jet fire} (radiasi panas kebocoran terbakar),
+                      \emph{explosion} (tekanan ledakan dan distribusi
+                      \emph{overpressure}), serta \emph{ventilation}
+                      (efektivitas ventilasi mencegah akumulasi hidrogen).
+                \item \textbf{Risk Assessment -- EFFECTS \& RISKCURVES:}
+                      EFFECTS memodelkan konsekuensi kebakaran, ledakan, dan
+                      paparan panas; RISKCURVES mengestimasi risiko individu
+                      dan risiko sosial berdasarkan frekuensi kejadian serta
+                      konsekuensinya.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{contentframe}
+
+% ================================ SLIDE 9 ==================================
+% KESIMPULAN
+\begin{contentframe}{Kesimpulan}
+    \bodysize{10pt}{13.6pt}
+    \begin{enumerate}
+        \setlength{\itemsep}{5pt}
+        \item Hidrogen berpotensi mendukung transisi energi dan mengurangi
+              emisi karbon pada sektor industri, transportasi, serta
+              pembangkitan listrik.
+        \item Pengembangan hidrogen mencakup berbagai teknologi produksi,
+              penyimpanan, distribusi, dan pemanfaatan yang membutuhkan
+              pendekatan teknik kimia.
+        \item Karakteristik hidrogen menimbulkan risiko seperti kebocoran,
+              dispersi gas, kebakaran, ledakan, dan kegagalan material.
+        \item HAZOP, CFD modelling, dan QRA merupakan pendekatan penting untuk
+              mengidentifikasi bahaya, mengevaluasi konsekuensi, serta
+              mengendalikan risiko.
+        \item Keahlian dalam \emph{process safety engineering} dan
+              \emph{consequence modelling} berperan dalam mendukung
+              pengembangan teknologi hidrogen yang aman dan berkelanjutan.
+    \end{enumerate}
+\end{contentframe}
+
+% ================================ SLIDE 10 =================================
+% TERIMA KASIH (slide penutup dari templat)
+\quoteslide{{\fontsize{20pt}{24pt}\selectfont\bfseries\color{ugmyellow} Terima Kasih}\\[10pt]
+Mohon kritik dan saran}
+
+\end{document}

@@ -1,0 +1,130 @@
+% ---------------------------------------------------------------------------
+% template.tex -- kerangka presentasi Beamer bertema UGM
+%
+% Build:   make template   (atau: latexmk -xelatex template.tex)
+% Output:  template.pdf
+% Deck:    slides.tex memakai paket yang sama (ugm-template.sty).
+% ---------------------------------------------------------------------------
+\documentclass[11pt,aspectratio=169]{beamer}
+
+\usepackage{ugm-template}
+
+% ----------------------- Metadata presentasi -------------------------------
+\title{Dari Data ke Keputusan}
+\subtitle{Panduan praktis analitik yang andal}
+\author{Nama Presenter}
+\institute{Program Studi Ilmu Komputer, FMIPA UGM}
+\date{2026}
+
+\hypersetup{
+    pdftitle={Dari Data ke Keputusan},
+    pdfauthor={Nama Presenter},
+    pdfsubject={Templat Presentasi UGM},
+}
+
+\begin{document}
+
+% ================================ JUDUL ====================================
+\maketitle
+
+% ============================== BAGIAN 1 ===================================
+\section{Latar Belakang}
+\begin{frame}
+    \sectionpage
+\end{frame}
+
+\begin{contentframe}{Mengapa analitik sering tersendat}
+    \bodysize{10.5pt}{14pt}
+    \begin{itemize}
+        \setlength{\itemsep}{4pt}
+        \item \textbf{Lingkar umpan balik lambat.} Analis menunggu berhari-hari
+              untuk angka yang seharusnya tersedia dalam hitungan menit.
+        \item \textbf{Pipeline data rapuh.} Kegagalan senyap menggerus
+              kepercayaan sebelum ada yang menyadarinya.
+        \item \textbf{Kepemilikan tidak jelas.} Serah terima antartim membuat
+              masalah kecil menjadi tertunda.
+    \end{itemize}
+
+    \vspace{8pt}
+    \keybox{\textbf{Prinsip kerja:} sediakan data yang tepat, pada waktu yang
+    tepat, dengan konteks yang cukup untuk diambil keputusan.}
+\end{contentframe}
+
+% ============================== BAGIAN 2 ===================================
+\section{Pendekatan}
+\begin{frame}
+    \sectionpage
+\end{frame}
+
+\begin{contentframe}{Dari cara ad hoc ke andal}
+    \bodysize{10.5pt}{14pt}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.46\textwidth}
+            \colhead{SEBELUM}
+            \begin{itemize}
+                \setlength{\itemsep}{3pt}
+                \item Skrip di komputer pribadi
+                \item Pemeriksaan manual sebelum rapat
+                \item Penyegaran data sekali semalam
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \colhead{SESUDAH}
+            \begin{itemize}
+                \setlength{\itemsep}{3pt}
+                \item Kode berversi dan ditinjau rekan
+                \item Uji otomatis dan peringatan dini
+                \item Penyegaran tiap jam, pemilik jelas
+            \end{itemize}
+        \end{column}
+    \end{columns}
+
+    \vspace{8pt}
+    \keybox{\textbf{Perubahan pola pikir:} perlakukan data seperti produk---
+    tetapkan pemilik, uji kontraknya, dan pantau di produksi.}
+\end{contentframe}
+
+% ============================== BAGIAN 3 ===================================
+\section{Hasil}
+\begin{frame}
+    \sectionpage
+\end{frame}
+
+\begin{contentframe}{Apa kata angka}
+    \bodysize{10pt}{13pt}
+    {\color{ugmblue!75!black}Uji coba 12 minggu bersama satu tim analitik
+    berisi lima orang.}\par
+    \vspace{4pt}
+
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+        \toprule
+        \textbf{Metrik} & \textbf{Sebelum} & \textbf{Setelah 90 hari}
+            & \textbf{Perubahan} \\
+        \midrule
+        Waktu pengiriman laporan        & 2 hari & 15 menit
+            & \textcolor{ugmblue}{\bfseries -99\%} \\
+        Insiden data per bulan          & 11     & 2
+            & \textcolor{ugmblue}{\bfseries -82\%} \\
+        \rowcolor{ugmyellow!30}
+        Waktu analis untuk pembersihan  & 40\%   & 12\%
+            & \textcolor{ugmblue}{\bfseries -28 poin} \\
+        Kepercayaan pemangku kepentingan (1--5) & 3,1 & 4,5
+            & \textcolor{ugmblue}{\bfseries +1,4} \\
+        \bottomrule
+    \end{tabularx}
+
+    \vspace{3pt}
+    {\fontsize{7.5pt}{9pt}\selectfont\color{ugmblue!75!black}
+    Ilustrasi data contoh. Ganti dengan hasil Anda sendiri.\par}
+
+    \vspace{6pt}
+    {\bfseries\color{ugmblue}Intinya:} jawaban tiba dalam hitungan menit, dan
+    analis fokus pada keputusan.
+\end{contentframe}
+
+% ================================ PENUTUP ==================================
+\quoteslide{{\fontsize{20pt}{24pt}\selectfont\bfseries\color{ugmyellow} Terima Kasih}\\[10pt]
+Mohon kritik dan saran}
+
+\end{document}
